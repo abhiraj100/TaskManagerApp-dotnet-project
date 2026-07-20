@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TaskManagerApp</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">TaskManagerApp</a>
+            <ul class="navbar-links">
+                <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li><a asp-controller="Tasks" asp-action="Index">Tasks</a></li>
+                <li><a asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main">
+            @* TempData["Message"] is set by controllers after a redirect
+               (e.g. "Task was created.") and shown once, here, on the
+               next page load. *@
+            @if (TempData["Message"] is string message)
+            {
+                <div class="alert alert-success">@message</div>
+            }
+
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            &copy; @DateTime.Now.Year - TaskManagerApp - Built with ASP.NET Core MVC (.NET 8)
+        </div>
+    </footer>
+
+    @* Renders any @section Scripts { ... } block defined in a child view *@
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

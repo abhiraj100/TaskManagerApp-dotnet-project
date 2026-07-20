@@ -1,0 +1,42 @@
+@model TaskItem
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<h1>Edit Task</h1>
+
+<form asp-action="Edit" method="post" class="form">
+    <input type="hidden" asp-for="Id" />
+
+    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+    <div class="form-group">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" autofocus />
+        <span asp-validation-for="Title" class="field-validation-error"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="field-validation-error"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DueDate"></label>
+        <input asp-for="DueDate" class="form-control" />
+        <span asp-validation-for="DueDate" class="field-validation-error"></span>
+    </div>
+
+    <div class="form-group checkbox-group">
+        <label>
+            <input asp-for="IsComplete" />
+            <span>Mark as complete</span>
+        </label>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn">Save Changes</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>

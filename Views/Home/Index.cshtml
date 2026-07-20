@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero">
+    <h1>Welcome to TaskManagerApp</h1>
+    <p>A minimal ASP.NET Core MVC (.NET 8) starter project with a working To-Do list feature.</p>
+    <a class="btn" asp-controller="Tasks" asp-action="Index">View Your Tasks &rarr;</a>
+</div>
+
+<div class="info-grid">
+    <div class="info-card">
+        <h3>Controllers</h3>
+        <p>HomeController and TasksController handle incoming requests. See <code>Controllers/</code>.</p>
+    </div>
+    <div class="info-card">
+        <h3>Models</h3>
+        <p><code>TaskItem</code> defines the data shape and validation rules. See <code>Models/</code>.</p>
+    </div>
+    <div class="info-card">
+        <h3>Views</h3>
+        <p>Razor (.cshtml) templates render HTML from the data the controller passes in. See <code>Views/</code>.</p>
+    </div>
+    <div class="info-card">
+        <h3>Services</h3>
+        <p><code>ITaskService</code> / <code>InMemoryTaskService</code> hold the business logic and data. See <code>Services/</code>.</p>
+    </div>
+</div>
